@@ -1,0 +1,39 @@
+homeassistant:
+  name: My Smart Home
+  unit_system: metric
+  time_zone: Asia/Kolkata
+
+# Enable the frontend
+frontend:
+
+# Enable basic logging
+logger:
+  default: info
+
+# Recorder (stores history in SQLite by default)
+recorder:
+
+# History & Logbook
+history:
+logbook:
+
+# Example Automation
+automation:
+  - alias: Welcome Home
+    trigger:
+      - platform: state
+        entity_id: device_tracker.my_phone
+        to: 'home'
+    action:
+      - service: notify.persistent_notification
+        data:
+          message: "Welcome home!"
+
+# Example Script
+script:
+  good_night:
+    alias: Good Night
+    sequence:
+      - service: light.turn_off
+        target:
+          entity_id: all
